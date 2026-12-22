@@ -1,4 +1,4 @@
-# Breakscale SRE Workbench — Architecture & Original Contributions
+# FAULTLINE SRE Workbench — Architecture & Original Contributions
 
 > **Upstream Attribution:** Built on top of [`workersio/breakscale`](https://github.com/workersio/breakscale) (MIT License, original copyright preserved in `LICENSE`). All discrete-event simulation engine internals, canvas interaction, presets, and base design system originate upstream.
 

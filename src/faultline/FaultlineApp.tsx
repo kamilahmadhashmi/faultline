@@ -787,7 +787,7 @@ export function FaultlineApp() {
           </div>
           <div>{`HISTORY: ${seedHistory.slice(0, 3).join(', ')}`}</div>
           <div>{`T+${(snapshot.system.timeMs / 1000).toFixed(1)}s`}</div>
-          <div style={{ marginTop: 6 }}>Kernel: breakscale-sim (MIT)</div>
+          <div style={{ marginTop: 6 }}>FAULTLINE · MIT</div>
         </div>
       </nav>
 

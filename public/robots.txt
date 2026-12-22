@@ -1,6 +1,3 @@
-# Breakscale is a single-page app with no private routes and no backend.
-# Everything here is meant to be found.
+# FAULTLINE static SPA
 User-agent: *
 Allow: /
-
-Sitemap: https://breakscale.vercel.app/sitemap.xml
