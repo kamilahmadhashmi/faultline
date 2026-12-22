@@ -52,10 +52,10 @@
     "vitest": "^5.1.2"
   },
   "license": "MIT",
-  "description": "FAULTLINE: Deterministic distributed systems fracture lab, chaos diff arena, and SLO telemetry oscilloscope (built on the MIT workersio/breakscale discrete-event engine).",
+  "description": "FAULTLINE: Deterministic distributed systems fracture lab, chaos diff arena, and SLO telemetry oscilloscope.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/workersio/breakscale.git"
+    "url": "https://github.com/kamilahmadhashmi/faultline.git"
   },
   "lint-staged": {
     "*.{ts,tsx,css,json,md}": "prettier --write"

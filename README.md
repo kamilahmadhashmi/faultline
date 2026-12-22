@@ -46,7 +46,7 @@ Static architecture diagrams hide how distributed systems actually fail. Saying 
 - **Correctness & Linearizability Inspector:** Runs `engine.startOpLog()` and verifies at-most-once charges, acknowledged-write durability, and read-your-writes consistency.
 - **19 Engine-Verified Challenges & 6 Real-World Outage Replays:** Inline `Verify (Engine)` runs a 15s headless check against real SLO goals; outage replays overlay live timestamp-synced postmortem captions.
 - **3-Cloud Compute Economics & Optional 3D Spatial View:** Compares AWS, GCP, and Azure on-demand compute estimates (`730 hrs/mo`) via lazy-loaded pricing sheets, plus an optional lazy-loaded Three.js WebGL 3D utilization-pillar stage.
-- **Portability & Security:** Zero-server `AES-GCM-128` encrypted share links (`#fl=<iv>.<key>.<cipher>` fragment-only) and validated `.breakscale` / `.json` import/export.
+- **Portability & Security:** Zero-server `AES-GCM-128` encrypted share links (`#fl=<iv>.<key>.<cipher>` fragment-only) and validated `.faultline.json` (plus `.breakscale` backward-compatible) import/export.
 
 ---
 
@@ -290,7 +290,7 @@ Latest verified local outputs:
 Deploy the static `dist/` output for **$0/month** on either **Cloudflare Pages** (recommended: unlimited static bandwidth, 500 builds/month) or **Vercel Hobby** (100 GB/month egress, non-commercial).
 
 - **Framework Preset:** `Vite`
-- **Build Command:** `npm run build` *(Note: `vercel.json` currently specifies `bun run build` from upstream; override the build command to `npm run build` in Vercel project settings when deploying with npm.)*
+- **Build Command:** `npm run build` (pre-configured in `vercel.json`)
 - **Output Directory:** `dist`
 - **Environment Variables:** None required
 

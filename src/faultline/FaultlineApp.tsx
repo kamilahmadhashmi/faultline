@@ -516,12 +516,12 @@ export function FaultlineApp() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.breakscale`;
+    a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.faultline.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    setIoStatus('Exported .breakscale');
+    setIoStatus('Exported .faultline.json');
   }, [topology, title]);
 
   const handleImportFile = useCallback(
