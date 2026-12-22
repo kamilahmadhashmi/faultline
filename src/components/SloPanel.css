@@ -1,0 +1,152 @@
+/* ==========================================================================
+   SLO Error Budget panel inside the FaultOps metrics strip.
+
+   100% bound to Breakscale's verified OKLCH design tokens in src/index.css.
+   Follows the Calm Rule: neutral ink when sustainable (<= 1.0x), surfacing
+   --warn / --danger only during active budget or latency breaches.
+   ========================================================================== */
+
+.slo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+  animation: px-panel-in var(--px-dur-ui) var(--px-ease-out) both;
+}
+
+.slo-readout.is-elevated,
+.slo-readout.is-critical {
+  color: var(--warn);
+}
+
+.slo-readout.is-exhausted {
+  color: var(--danger);
+}
+
+.slo-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+
+.slo-chip {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-med);
+  line-height: var(--lh-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+  background: transparent;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 2px var(--sp-2);
+  cursor: pointer;
+}
+
+.slo-chip:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.slo-chip.is-active {
+  color: var(--text);
+  border-color: var(--text);
+  background: var(--surface-2);
+}
+
+.slo-chip:focus-visible,
+.slo-action-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.slo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2) var(--sp-3);
+  margin: 0;
+}
+
+.slo-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.slo-stat dt {
+  color: var(--text-faint);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-med);
+  text-transform: uppercase;
+  letter-spacing: var(--tr-label);
+  line-height: var(--lh-label);
+}
+
+.slo-stat dd {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.slo-stat dd.is-breach,
+.slo-stat dd.is-elevated,
+.slo-stat dd.is-critical {
+  color: var(--warn);
+}
+
+.slo-stat dd.is-exhausted {
+  color: var(--danger);
+}
+
+.slo-bar-track {
+  height: 4px;
+  width: 100%;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.slo-bar-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--border-strong);
+  transition: width var(--dur-fast) var(--ease-out);
+}
+
+.slo-bar-fill.is-elevated,
+.slo-bar-fill.is-critical {
+  background: var(--warn);
+}
+
+.slo-bar-fill.is-exhausted {
+  background: var(--danger);
+}
+
+.slo-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.slo-action-btn {
+  font-size: var(--fs-sm);
+  padding: var(--sp-1) var(--sp-2);
+}
+
+.slo-status {
+  font-size: var(--fs-label);
+  color: var(--text-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slo,
+  .slo-bar-fill {
+    animation: none;
+    transition: none;
+  }
+}

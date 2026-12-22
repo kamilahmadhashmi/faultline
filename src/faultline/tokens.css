@@ -1,0 +1,195 @@
+/* ==========================================================================
+   FAULTLINE — Obsidian Precision Instrument Design System
+
+   Visual direction: aerospace / seismic telemetry oscilloscope.
+   Matte carbon-obsidian surfaces, hairline structural rules, bone-white ink,
+   strict tabular monospace readouts, and restrained signal hues reserved
+   strictly for state: Mint (nominal), Amber (pressure/queue), Crimson (fault),
+   Cyan (trace/compute). Zero purple-blue gradients, zero rainbow glow soup.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --fl-bg: #07080a;
+  --fl-deck: #0c0e12;
+  --fl-surface: #11141a;
+  --fl-raised: #171b23;
+  --fl-hover: #1e242f;
+  --fl-input: #0a0c10;
+
+  /* Structural lines */
+  --fl-line: #1f242f;
+  --fl-line-strong: #323a4b;
+  --fl-line-active: #56627a;
+
+  /* Typography ink (all verified >= 4.5:1 on --fl-surface / --fl-bg) */
+  --fl-ink: #f3f5f8;
+  --fl-ink-dim: #a6b0c3;
+  --fl-ink-faint: #7d879b;
+
+  /* Signal semantics */
+  --fl-ok: #22e3a1;
+  --fl-ok-soft: rgba(34, 227, 161, 0.12);
+  --fl-warn: #ffaa1d;
+  --fl-warn-soft: rgba(255, 170, 29, 0.14);
+  --fl-bad: #ff415c;
+  --fl-bad-soft: rgba(255, 65, 92, 0.15);
+  --fl-cyan: #38bdf8;
+  --fl-cyan-soft: rgba(56, 189, 248, 0.13);
+
+  /* Fonts */
+  --fl-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --fl-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --fl-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii — crisp hardware bevels, never bloated pills */
+  --fl-r-xs: 4px;
+  --fl-r-sm: 6px;
+  --fl-r-md: 10px;
+  --fl-r-lg: 14px;
+  --fl-r-pill: 999px;
+
+  /* Motion */
+  --fl-dur-fast: 120ms;
+  --fl-dur-ui: 200ms;
+  --fl-dur-stage: 320ms;
+  --fl-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fl-ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--fl-bg);
+  color: var(--fl-ink);
+  font-family: var(--fl-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.fl-mono {
+  font-family: var(--fl-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom slim dark scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--fl-line-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fl-line-active);
+}
+
+/* Signature Motion Keyframes */
+@keyframes fl-boot-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fl-view-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fl-packet-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fl-fault-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes fl-signal-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes fl-logo-trace {
+  from {
+    stroke-dashoffset: 120;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.fl-tactile {
+  transition:
+    transform var(--fl-dur-fast) var(--fl-ease-out),
+    background-color var(--fl-dur-fast) var(--fl-ease-std),
+    border-color var(--fl-dur-fast) var(--fl-ease-std),
+    color var(--fl-dur-fast) var(--fl-ease-std);
+}
+
+.fl-tactile:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--fl-warn);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

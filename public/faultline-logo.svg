@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" fill="none">
+  <rect x="2" y="4" width="40" height="40" rx="9" fill="#0d0f13" stroke="#2c3340" stroke-width="2"/>
+  <path d="M8 25H14.5L18.5 13L24 35L28 21L31.5 25H36" stroke="#ff9f1c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="35" r="2.4" fill="#ff415c"/>
+  <text x="54" y="31" fill="#f2f4f8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="22" letter-spacing="0.14em">FAULTLINE</text>
+</svg>

@@ -1,0 +1,18 @@
+# REMEDIATION_CHECKLIST.md — Every Original Compromise Tracked
+
+| Original Compromise | Status | Solution Implemented | Primary Files |
+|---|---|---|---|
+| No canvas authoring (add/dup/del/wire/undo/redo/auto-layout) | **FIXED** | Accessible component creation (`13` kinds), duplicate, delete, wire new edge, delete edge, undo/redo stack (25 deep), BFS auto-layout. | `src/faultline/FaultlineApp.tsx`, `src/faultline/ChaosDeck.tsx` |
+| `breakit.worker.ts` auto-breaker unused | **FIXED** | Dedicated **Auto-Break** tab launching `src/breakit.worker.ts` off-thread with fallback `pumpJob`, live progress bar, cancel, SPOF detection (`singlePoints`), and one-click `Replay on Stage`. | `src/faultline/AutoBreakLab.tsx` |
+| 19 Challenges & 6 Real-World Outages unreachable | **FIXED** | Dedicated **Challenges & Incidents** tab loading all 19 `CHALLENGES` (tier filter, search, `localStorage` solved tracking) and all 6 `INCIDENTS` with postmortem dialogs & source links. | `src/faultline/ChallengesIncidentsLab.tsx`, `src/faultline/storage.ts` |
+| `.breakscale` Import/Export missing | **FIXED** | Integrated `buildDesignFile` / `parseDesignFile` with schema validation, corrupted-file rejection, and live status feedback. | `src/faultline/FaultlineApp.tsx` |
+| `oplog.ts` correctness inspector unused | **FIXED** | Dedicated **Correctness** tab running `engine.startOpLog()` + `checkAtMostOnce`, `checkLostAckedWrites`, and `checkReadYourWrites`. | `src/faultline/CorrectnessLab.tsx` |
+| Cloud cost estimator (AWS/GCP/Azure) missing | **FIXED** | Dedicated **Cloud Cost** tab comparing AWS, GCP, and Azure monthly & annual compute-only estimates (`730 hrs/mo`) with per-component SKU dropdowns. | `src/faultline/EconomicsLab.tsx` |
+| Chaos Diff was in-memory snapshot-only | **FIXED** | Rebuilt into **Deterministic Dual-Engine A/B Arena** (`src/sim/dualEngineDiff.ts`) running 2 headless engines across `1/3/5` identical seeds, persisted in `localStorage`, exporting MD + JSON. | `src/sim/dualEngineDiff.ts`, `src/faultline/DiffArena.tsx`, `src/faultline/storage.ts` |
+| Fixed seed `#4242` & no traffic shape control | **FIXED** | Editable seed input, `Rnd` generator, persisted seed history, and all 6 `TRAFFIC_PATTERNS` (`steady/ramp/spike/diurnal/bursty/herd`). | `src/faultline/FaultlineApp.tsx`, `src/faultline/ChaosDeck.tsx` |
+| Missing fault kinds & edge faults | **FIXED** | Exposed `crash`, `slow`, `errors`, `restart`, `pause`, `crash-instance`, `restore` + outgoing edge `cut/restore`, `dup 25%`, `cut-replies`, `delete`. | `src/faultline/ChaosDeck.tsx`, `src/faultline/FaultlineApp.tsx` |
+| No 3D spatial visualization | **FIXED** | Lazy-loaded **Three.js WebGL 3D Spatial Stage** (`React.lazy` + `Suspense`), drag-to-orbit, scroll-to-zoom, WebGL fallback, full `.dispose()` cleanup. | `src/faultline/SpatialStage3D.tsx` |
+| Google Fonts CDN third-party requests | **FIXED** | Removed external `<link>` tags from `index.html`; self-hosted `@fontsource/inter`, `@fontsource/space-grotesk`, and `@fontsource/jetbrains-mono` in `src/main.tsx`. | `index.html`, `src/main.tsx`, `package.json` |
+| Dead `src/phoenix/*` bolt-on files | **FIXED** | Deleted `src/phoenix/` completely and removed stale import from `src/components/Metrics.tsx`. | `src/components/Metrics.tsx` |
+| External 30-screenshot design archive | **PARTIAL / DOCUMENTED** | Not scraped into a local 30-file directory; documented transparently in `KNOWN_LIMITATIONS.md`. | `docs/audit/KNOWN_LIMITATIONS.md` |
+| Legacy `src/App.tsx` & `src/components/*` | **RETAINED INTACT** | Kept solely so upstream `vitest` suite & `theme.contrast.test.ts` remain runnable; unreachable in FAULTLINE production bundle. | `src/App.tsx` |
