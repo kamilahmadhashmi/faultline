@@ -9,7 +9,7 @@
 
 import { Engine } from './engine';
 import type { FailureCounts, FaultEvent, Topology } from './types';
-import { evaluateSlo, type SloPreset } from './slo';
+import type { SloPreset } from './slo';
 import {
   captureRun,
   diffRuns,
@@ -138,10 +138,6 @@ export function runDualEngineExperiment(
       config.sloPreset,
       `${config.id}-c-${seed}`,
     );
-
-    // Ensure SLO burn rate reflects the full duration run.
-    evaluateSlo(baseOut.snapshot, baseOut.snapshot.history, config.sloPreset);
-    evaluateSlo(candOut.snapshot, candOut.snapshot.history, config.sloPreset);
 
     runs.push({
       seed,

@@ -1,4 +1,7 @@
-# QUALITY_AUDIT.md — FaultOps Honest Engineering & Anti-Slop Scorecard
+# QUALITY_AUDIT.md — Historical Baseline ("FaultOps")
+
+> [!NOTE]
+> **Historical document:** This scorecard records an earlier pre-reconstruction iteration (*"FaultOps"*, `src/phoenix/`, warm-paper tokens, `1.18 MB` bundle). For the current **FAULTLINE** architecture, measured bundle profile, and verification results, see [`README.md`](README.md#testing--verification) and `docs/audit/`.
 
 > Evaluated against the 8-pillar 100-point rubric. No points awarded without concrete evidence.
 

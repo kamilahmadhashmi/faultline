@@ -278,7 +278,7 @@ Latest verified local outputs:
 
 ## Security Considerations
 
-- **Encrypted Share Links:** `src/faultline/shareLocal.ts` generates a fresh random 96-bit IV and 128-bit `AES-GCM` key per URL. Both key and ciphertext remain strictly inside the `#fl=` URL fragment (never sent to servers in HTTP requests). Tampered payloads fail GCM authentication and return `null`.
+- **Server-Blind Share Links:** `src/faultline/shareLocal.ts` generates a fresh random 96-bit IV and 128-bit `AES-GCM` key per URL. Ciphertext, IV, and key remain strictly inside the `#fl=` URL fragment (never sent to servers in HTTP requests). Anyone with the full link can decrypt it; tampered payloads fail GCM authentication and decoded topologies pass `isTopology()` plus `sanitizeAnnotations()` / `sanitizeFaults()` / `sanitizeSeed()` validation before loading.
 - **File Import Validation:** `.breakscale` / `.json` uploads pass through `parseDesignFile()` schema validation (`src/designFile.ts`) before replacing live topology state.
 - **No Raw HTML Injection:** Zero `dangerouslySetInnerHTML` or `innerHTML` calls in `src/faultline/`.
 - **Zero Secrets:** Pure client-side SPA with zero API keys, tokens, or privileged credentials.
@@ -312,4 +312,10 @@ Deploy the static `dist/` output for **$0/month** on either **Cloudflare Pages**
 - Add a multi-view `SpatialStage3D` edge-flow particle mode and optional keyboard-accessible node positioning nudges.
 
 ---
+
+## Licensing & Upstream Attribution
+
+- **License:** [MIT License](LICENSE) (original `Copyright (c) 2026 Breakscale contributors` notice preserved verbatim).
+- **Upstream Foundation:** Built on top of [`workersio/breakscale`](https://github.com/workersio/breakscale) (MIT License), retaining the deterministic discrete-event simulation kernel (`src/sim/engine.ts`, `heap.ts`, `fdlibm.ts`, `oplog.ts`, `behaviour-*.ts`, `presets.ts`, `types.ts`, and verification utilities).
+- **FAULTLINE Additions:** See [`ORIGINAL_CONTRIBUTIONS.md`](ORIGINAL_CONTRIBUTIONS.md) for the explicit provenance breakdown of the `src/faultline/` application, custom visual assets, and pure analytics modules (`slo.ts`, `chaosDiff.ts`, `dualEngineDiff.ts`, `playbooks.ts`).
 

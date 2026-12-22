@@ -1,11 +1,16 @@
 /**
- * Zero-server AES-GCM encrypted share-link encoder/decoder using Web Crypto.
+ * Zero-server AES-GCM share-link encoder/decoder using Web Crypto.
  *
- * The ciphertext and IV sit in the URL hash fragment (`#fl=...`), and the
- * symmetric key sits beside them after a dot — never sent in HTTP requests
- * to any origin. Fully local, zero paid services, zero external backends.
+ * The ciphertext, IV, and symmetric key all sit inside the URL hash fragment
+ * (`#fl=<iv>.<key>.<cipher>`), so nothing is sent to servers in HTTP requests.
+ * Treat links as server-blind capability URLs: anyone who receives the full URL
+ * can decrypt it, and tampered payloads fail GCM authentication.
  */
 
+import { isTopology } from '../clipboard';
+import { sanitizeAnnotations } from '../sim/annotations';
+import { sanitizeFaults } from '../sim/faults';
+import { sanitizeSeed } from '../sim/seed';
 import type { Topology } from '../sim/types';
 
 function toBase64Url(bytes: Uint8Array): string {
@@ -79,16 +84,37 @@ export async function decodeEncryptedShareHash(
       key,
       cipher.buffer.slice(cipher.byteOffset, cipher.byteOffset + cipher.byteLength) as ArrayBuffer,
     );
-    const parsed = JSON.parse(new TextDecoder().decode(plain)) as SharedPayload;
+    const parsed = JSON.parse(new TextDecoder().decode(plain)) as Partial<SharedPayload>;
     if (
       parsed.v !== 1 ||
-      !parsed.topology ||
-      !Array.isArray(parsed.topology.nodes) ||
-      !Array.isArray(parsed.topology.edges)
+      typeof parsed.name !== 'string' ||
+      typeof parsed.seed !== 'number' ||
+      !Number.isFinite(parsed.seed) ||
+      !isTopology(parsed.topology)
     ) {
       return null;
     }
-    return parsed;
+
+    const raw = parsed.topology;
+    const annotations = sanitizeAnnotations(
+      (raw as { annotations?: unknown }).annotations,
+    );
+    const faults = sanitizeFaults((raw as { faults?: unknown }).faults, raw);
+    const seed = sanitizeSeed((raw as { seed?: unknown }).seed);
+    const topology: Topology = {
+      nodes: structuredClone(raw.nodes),
+      edges: structuredClone(raw.edges),
+      ...(annotations.length > 0 ? { annotations } : {}),
+      ...(faults.length > 0 ? { faults } : {}),
+      ...(seed !== undefined ? { seed } : {}),
+    };
+
+    return {
+      v: 1,
+      name: parsed.name.trim().slice(0, 80) || 'Shared topology',
+      seed: parsed.seed,
+      topology,
+    };
   } catch {
     return null;
   }
