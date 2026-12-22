@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="FAULTLINE — Deterministic Distributed Systems Fracture Lab">
+  <defs>
+    <pattern id="fl-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#1d222d" />
+    </pattern>
+    <linearGradient id="fl-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22e3a1" />
+      <stop offset="48%" stop-color="#ffaa1d" />
+      <stop offset="68%" stop-color="#ff415c" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <clipPath id="fl-clip">
+      <rect x="0" y="0" width="1280" height="320" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#fl-clip)">
+    <rect width="1280" height="320" fill="#07080a" />
+    <rect width="1280" height="320" fill="url(#fl-dots)" />
+
+    <!-- Subtle top telemetry rail -->
+    <line x1="0" y1="48" x2="1280" y2="48" stroke="#1f242f" stroke-width="1" />
+    <circle cx="42" cy="24" r="4.5" fill="#22e3a1" />
+    <text x="58" y="29" fill="#7d879b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="2">SYSTEM TELEMETRY // DISCRETE-EVENT KERNEL</text>
+    <text x="1238" y="29" text-anchor="end" fill="#7d879b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.5">SEED-DETERMINISTIC · ZERO CDN</text>
+
+    <!-- Brand mark -->
+    <g transform="translate(56, 98)">
+      <rect x="0" y="0" width="84" height="84" rx="16" fill="#0c0e12" stroke="#323a4b" stroke-width="2" />
+      <path d="M12 45 H26 L35 20 L48 66 L57 36 L65 45 H72" fill="none" stroke="#ffaa1d" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="35" cy="20" r="3.4" fill="#22e3a1" />
+      <circle cx="48" cy="66" r="3.8" fill="#ff415c" />
+    </g>
+
+    <!-- Wordmark & Tagline -->
+    <text x="166" y="144" fill="#f3f5f8" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="58" font-weight="700" letter-spacing="8">FAULTLINE</text>
+    <text x="168" y="182" fill="#a6b0c3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="500" letter-spacing="2.2">DISTRIBUTED SYSTEMS FRACTURE LAB</text>
+    <text x="168" y="220" fill="#7d879b" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="400">Author topologies. Inject real faults. Measure SLO burn rates. Diff runs deterministically.</text>
+
+    <!-- Live seismic fracture waveform motif on right -->
+    <path d="M740 248 H845 L872 240 L892 252 L920 218 L948 258 L972 172 L998 286 L1022 146 L1048 272 L1076 206 L1100 248 H1280" fill="none" stroke="url(#fl-wave)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="740" y1="248" x2="1280" y2="248" stroke="#1f242f" stroke-width="1" stroke-dasharray="4 6" />
+    <circle cx="1022" cy="146" r="5" fill="#ff415c" />
+    <circle cx="998" cy="286" r="4" fill="#ffaa1d" />
+  </g>
+
+  <rect x="0.75" y="0.75" width="1278.5" height="318.5" rx="17.5" fill="none" stroke="#262d3b" stroke-width="1.5" />
+</svg>
