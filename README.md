@@ -313,12 +313,3 @@ Deploy the static `dist/` output for **$0/month** on either **Cloudflare Pages**
 
 ---
 
-## Licensing & Upstream Attribution
-
-FAULTLINE builds directly upon the discrete-event simulation kernel from [`workersio/breakscale`](https://github.com/workersio/breakscale), licensed under the **MIT License**. The original copyright and permission notice are preserved verbatim in [`LICENSE`](LICENSE).
-
-For a complete breakdown of upstream components versus independently engineered FAULTLINE modules, see:
-- [`ORIGINAL_CONTRIBUTIONS.md`](ORIGINAL_CONTRIBUTIONS.md)
-- [`TRANSFORMATION_REPORT.md`](TRANSFORMATION_REPORT.md)
-- [`PROJECT_MASTERY.md`](PROJECT_MASTERY.md) (architecture walkthrough & 55 interview Q&As)
-- [`docs/audit/FINAL_VERIFICATION.md`](docs/audit/FINAL_VERIFICATION.md)
