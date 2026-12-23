@@ -393,6 +393,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .fl-eyebrow {
@@ -420,7 +421,10 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  padding-right: 4px;
 }
 
 .fl-wf-row {
@@ -468,6 +472,7 @@
   font-size: 9.5px;
   color: var(--fl-ink-faint);
   margin-top: auto;
+  flex-shrink: 0;
 }
 
 .fl-swatch {

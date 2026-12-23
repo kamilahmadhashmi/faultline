@@ -163,12 +163,29 @@ export function FaultlineApp() {
     return { ...s, history: s.history.slice(), activeFailures: s.activeFailures.slice() };
   });
 
+  const lastTraceRef = useRef<{ timeMs: number; trace: SimSnapshot['trace'] }>({
+    timeMs: -Infinity,
+    trace: null,
+  });
+
   const syncSnap = useCallback(() => {
     const eng = engineRef.current;
     if (!eng) return;
     const s = eng.snapshot();
+    const prev = lastTraceRef.current;
+    const simTime = s.system.timeMs;
+    const shouldUpdateTrace =
+      !s.trace ||
+      !prev.trace ||
+      simTime < prev.timeMs ||
+      simTime - prev.timeMs >= 1000;
+    const stableTrace = shouldUpdateTrace ? s.trace : prev.trace;
+    if (shouldUpdateTrace) {
+      lastTraceRef.current = { timeMs: simTime, trace: s.trace };
+    }
     setSnapshot({
       ...s,
+      trace: stableTrace,
       history: s.history.slice(),
       activeFailures: s.activeFailures.slice(),
     });
