@@ -174,11 +174,16 @@ export function FaultlineApp() {
     const s = eng.snapshot();
     const prev = lastTraceRef.current;
     const simTime = s.system.timeMs;
+    const elapsed = simTime - prev.timeMs;
+    const isFirstOrReset = !s.trace || !prev.trace || simTime < prev.timeMs;
+    const isLongerOrEqual =
+      Boolean(s.trace && prev.trace) &&
+      s.trace!.hops.length >= prev.trace!.hops.length;
+    const isFaultTransition = Boolean(s.trace && !s.trace.ok);
     const shouldUpdateTrace =
-      !s.trace ||
-      !prev.trace ||
-      simTime < prev.timeMs ||
-      simTime - prev.timeMs >= 1000;
+      isFirstOrReset ||
+      ((isLongerOrEqual || isFaultTransition) && elapsed >= 1000) ||
+      elapsed >= 4000;
     const stableTrace = shouldUpdateTrace ? s.trace : prev.trace;
     if (shouldUpdateTrace) {
       lastTraceRef.current = { timeMs: simTime, trace: s.trace };

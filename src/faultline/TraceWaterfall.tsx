@@ -42,6 +42,7 @@ export const TraceWaterfall = memo(function TraceWaterfall({
           className="fl-mono fl-scope-val"
           style={{ color: trace.ok ? 'var(--fl-ok)' : 'var(--fl-bad)' }}
         >
+          {trace.hops.length} {trace.hops.length === 1 ? 'hop' : 'hops'} ·{' '}
           {trace.ok ? 'OK' : trace.reason ?? 'ERR'} · {trace.totalMs.toFixed(1)}ms
         </span>
       </header>
@@ -65,11 +66,11 @@ export const TraceWaterfall = memo(function TraceWaterfall({
               </div>
               <span className="fl-wf-nums fl-mono">
                 <span style={{ color: 'var(--fl-warn)' }}>
-                  {hop.queuedMs.toFixed(0)}q
+                  {hop.queuedMs.toFixed(0)}
                 </span>
                 {' / '}
                 <span style={{ color: 'var(--fl-cyan)' }}>
-                  {hop.serviceMs.toFixed(0)}s
+                  {hop.serviceMs.toFixed(0)}ms
                 </span>
               </span>
             </div>
